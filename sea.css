@@ -51,7 +51,7 @@ button svg {
   height: 100vh;
   height: 100dvh;
   min-height: 295px;
-  touch-action: pinch-zoom;
+  touch-action: manipulation;
   -webkit-user-select:none;
   user-select:none;
 }
@@ -184,7 +184,7 @@ h1 img { width:100%; }
 }
 #wind {
   position: absolute;
-  bottom: max(4.6%, calc(env(safe-area-inset-bottom) + 13px));
+  bottom: calc(env(safe-area-inset-bottom) + max(30px, 4.6%));
   left: 50%;
   translate: -50%;
   padding: 0 clamp(20px,1.85vw,34px);
@@ -233,6 +233,7 @@ dialog {
   padding: 0;
   color:#fff;
   overflow:hidden;
+  overscroll-behavior: contain;
 }
 dialog[open] { display:grid; place-items:center; }
 dialog::backdrop { background: rgba(19,66,88,.3); backdrop-filter: blur(13px); }
@@ -248,7 +249,7 @@ figcaption { letter-spacing:.22em; padding-left:.22em; margin-top:5vh; color:#10
 @media(max-aspect-ratio: 4/5) {
   h1 { width: 91vw; top: 26%; }
   .hint { top: 98%; left: 47%; width: clamp(99px,22vw,136px); transform: translateX(-66%) rotate(3deg); }
-  #wind { bottom: max(4.75%, calc(env(safe-area-inset-bottom) + 10px)); }
+  #wind { bottom: calc(env(safe-area-inset-bottom) + max(30px, 4.75%)); }
 }
 @media(max-width: 580px) {
   :root { --pad:20px; --top:max(19px,env(safe-area-inset-top)); }
@@ -262,7 +263,7 @@ figcaption { letter-spacing:.22em; padding-left:.22em; margin-top:5vh; color:#10
   .controls { gap:7px; }
   #daylight { width:44px; }
   .hint { width: 84px; top:100%; left:4%; }
-  #wind { bottom: max(2%,calc(env(safe-area-inset-bottom) + 4px)); min-height:47px; font-size:.9rem; padding:0 14px; }
+  #wind { bottom: calc(env(safe-area-inset-bottom) + 30px); min-height:47px; font-size:.9rem; padding:0 14px; }
 }
 @media(max-height: 510px) and (max-width:685px) {
   #sound { width:44px; padding:0; }

@@ -67,10 +67,10 @@ window.makeSand = function makeSand(beach, ocean, onWater) {
       lastPoint=point;
     }
   }
-  const position = e => ({x:e.clientX,y:e.clientY});
+  const position = (e,rect) => ({x:e.clientX-rect.left,y:e.clientY-rect.top});
   beach.addEventListener('pointerdown',e=>{
     if (e.target!==beach || !e.isPrimary || e.button!==0) return;
-    const point=position(e);
+    const point=position(e,beach.getBoundingClientRect());
     if (point.y <= coast(point.x)+2) {
       onWater(point.x,point.y);
       return;
@@ -80,17 +80,19 @@ window.makeSand = function makeSand(beach, ocean, onWater) {
     tip=null;
     stroke(point);
   });
-  // A quick stroke can otherwise be interpreted as a fling and consume
-  // the very next tap on a control. Leave two-finger zoom available.
+  // Only a stroke started on exposed sand claims a one-finger gesture.
+  // The water, title and controls can scroll to the journal normally.
   beach.addEventListener('touchmove',e=>{
     if (pointer!=null && e.touches.length===1 && e.cancelable) e.preventDefault();
   },{passive:false});
   beach.addEventListener('pointermove',e=>{
     if (e.pointerId===pointer) {
       const points=e.getCoalescedEvents?.();
-      for (const pt of points?.length ? points : [e]) stroke(position(pt));
+      const rect=beach.getBoundingClientRect();
+      for (const pt of points?.length ? points : [e]) stroke(position(pt,rect));
     } else if (e.pointerType==='mouse' && !e.buttons) {
-      beach.classList.toggle('on-sand',e.clientY>coast(e.clientX)+2);
+      const {x,y}=position(e,beach.getBoundingClientRect());
+      beach.classList.toggle('on-sand',y>coast(x)+2);
     }
   });
   function end(e) {
@@ -99,9 +101,11 @@ window.makeSand = function makeSand(beach, ocean, onWater) {
     pointer=null;
   }
   beach.addEventListener('pointerup',end);
+  beach.addEventListener('pointercancel',end);
   beach.addEventListener('lostpointercapture',end);
   document.addEventListener('keydown',e=>{
-    if (e.key==='Escape' && !beach.querySelector('dialog[open]')) clear();
+    if (e.key!=='Escape' || e.defaultPrevented || beach.querySelector('dialog[open]')) return;
+    if (beach.contains(e.target) || (e.target===document.body && beach.getBoundingClientRect().bottom>innerHeight/2)) clear();
   });
   function frame(t) {
     const dt = t-lastWash;

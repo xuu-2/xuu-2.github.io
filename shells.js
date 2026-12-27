@@ -40,9 +40,9 @@ window.makeCollection = function makeCollection(ocean, onPick, readLetter) {
     unit = aspect <= .8 ? min(w*.18,h*.112) : aspect<=1.2 ?
       min(w*.116,h*.135) : min(w*.084,h*.145);
     capacity = w<650 || h<500 ? 5 : 6;
-    const box = wind.getBoundingClientRect();
+    const box = wind.getBoundingClientRect(), origin = root.getBoundingClientRect();
     // Leave room for the button at rest, even when it is being pressed.
-    limits = {left:box.left-9, right:box.right+9, top:box.top-10};
+    limits = {left:box.left-origin.left-9, right:box.right-origin.left+9, top:box.top-origin.top-10};
   }
   function make(id) {
     const item = finds[id];
@@ -124,9 +124,12 @@ window.makeCollection = function makeCollection(ocean, onPick, readLetter) {
   function setHint() {
     hint.remove();
     if (root.closest('.explored')) return;
+    const origin = root.getBoundingClientRect();
     for (const s of shells) {
       s.button.appendChild(hint);
       const b = hint.getBoundingClientRect();
+      b.x-=origin.left;
+      b.y-=origin.top;
       const outside = b.left<6 || b.right>w-6 || b.bottom>h-6;
       const onControl = b.top < h && b.bottom > limits.top && b.right>limits.left && b.left<limits.right;
       const crowded = shells.some(o => o!==s && hypot(max(0,b.left-o.x,o.x-b.right),max(0,b.top-o.y,o.y-b.bottom)) < o.r+6);

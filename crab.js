@@ -89,8 +89,14 @@ window.makeCrab = function makeCrab(beach, ocean) {
   const random = (lo,hi) => lo+(hi-lo)*Math.random();
   let next=4.2, now=0, route, x, y, size, start, stop, retreat, lastCheck, foot, paused;
   function obstacles() {
-    return [...beach.querySelectorAll('.shell,#bottle,#wind,.hint')].filter(el =>
-      el.offsetWidth && !el.matches('.explored .hint')).map(el=>el.getBoundingClientRect());
+    const origin=beach.getBoundingClientRect();
+    return [...beach.querySelectorAll('.shell,#bottle,#wind,#to-book,.hint')].filter(el =>
+      el.offsetWidth && !el.matches('.explored .hint')).map(el=>{
+        const box=el.getBoundingClientRect();
+        box.x-=origin.left;
+        box.y-=origin.top;
+        return box;
+      });
   }
   // Find a clear horizontal strip from either edge. The choice is limited
   // by both the scattered keepsakes and the local slope of the tide.
@@ -174,7 +180,9 @@ window.makeCrab = function makeCrab(beach, ocean) {
     }
   }
   beach.addEventListener('pointermove',e=>{
-    if (route && e.pointerType==='mouse' && !e.buttons && Math.hypot(e.clientX-x,e.clientY-y)<size*.76) hide();
+    if (!route || e.pointerType!=='mouse' || e.buttons) return;
+    const origin=beach.getBoundingClientRect();
+    if (Math.hypot(e.clientX-origin.left-x,e.clientY-origin.top-y)<size*.76) hide();
   },{passive:true});
   crab.onclick=hide;
   return {

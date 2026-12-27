@@ -28,7 +28,8 @@
     $('#sunlight').appendChild(mote);
   }
 
-  const stopped = () => document.hidden || dialog.open || letter.open || paused;
+  let away = false;
+  const stopped = () => away || document.hidden || dialog.open || letter.open || paused;
   function frame(now) {
     if (stopped()) return;
     if (last) time += Math.min(.1,(now-last)/1000);
@@ -62,6 +63,12 @@
     crab.resize();
   });
   document.addEventListener('visibilitychange', () => { update(); syncAudio(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      const next = entry.intersectionRatio < .001;
+      if (next!==away) { away=next; update(); }
+    },{threshold:[0,.001]}).observe(beach);
+  }
   update();
 
   // Grade the painted sea and sand together, leaving the paper, title and

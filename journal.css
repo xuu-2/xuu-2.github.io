@@ -1,0 +1,225 @@
+@font-face {
+  font-family: 'Sea Pen';
+  src: url('assets/journal/fonts/labelleaurore.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sea Ink';
+  src: url('assets/journal/fonts/longcang.woff2') format('woff2');
+  font-display: swap;
+}
+html { scroll-behavior:smooth; }
+html:has(dialog[open]) { overflow:hidden; }
+#to-book, .desk-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#to-book {
+  z-index:2;
+  position:absolute;
+  gap:6px;
+  bottom:env(safe-area-inset-bottom);
+  height:max(29px,4.5%);
+  font-size:clamp(12px,1vw,15px);
+  letter-spacing:.13em;
+  line-height:1;
+  padding:0 15px;
+  left:50%;
+  translate:-50%;
+  color:#634d34;
+}
+#to-book svg, .desk-link svg {
+  width:1.08em; height:1.08em;
+  fill:none; stroke:currentColor; stroke-width:1.9;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+#to-book svg { animation:invite 3s ease-in-out infinite; }
+.frozen #to-book svg { animation-play-state:paused; }
+[data-phase="blue"] #to-book { color:#274564; }
+@keyframes invite { 20%,50% { transform:translateY(0); } 35% { transform:translateY(3px); } }
+
+/* The desk photographs share the same normalized spread.
+   Keep the movable paper, ink and photograph in that coordinate space. */
+#journal {
+  position:relative;
+  height:100vh;
+  height:100dvh;
+  min-height:300px;
+  background-color:#90a7bf;
+  overflow:hidden;
+  isolation:isolate;
+  outline:none;
+}
+.desk {
+  width:100%;
+  height:100%;
+  margin:auto;
+  position:relative;
+  background:#a3b4c3;
+  color:#204266;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+.desktop-photo {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+}
+.spread {
+  position:absolute;
+  left:14.58%;
+  width:72.4%;
+  height:80.27%;
+  top:8.11%;
+  container-type:size;
+}
+.ink, .ink-doodles, #stickers {
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+}
+.ink {
+  pointer-events:none;
+  mix-blend-mode:multiply;
+  color:#214e7a;
+  font: 400 3.4cqw/1.05 'Sea Pen', 'Segoe Print', cursive;
+}
+.ink > :not(svg) {
+  position:absolute;
+  margin:0;
+  font-weight:400;
+  white-space:nowrap;
+}
+.caption { left:12.9%; top:53%; rotate:-8.25deg; font-size:2.9cqw; }
+.ink h2 { left:55.4%; top:10%; rotate:-5deg; font-size:7.25cqw; }
+.diary-lines, .move-hint { font-family:'Sea Ink',KaiTi,STKaiti,serif; }
+.diary-lines {
+  left:56%;
+  top:26.6%;
+  font-size:3.72cqw;
+  line-height:7.98cqh;
+  letter-spacing:.025em;
+  rotate:-.8deg;
+}
+.autograph { left:55.8%; top:54%; rotate:-6deg; font-size:4.5cqw; }
+.move-hint { left:21.3%; top:66.9%; rotate:-4deg; font-size:3.1cqw; }
+.ink-doodles { fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; }
+.red-ink { stroke:#bc5448; }
+.sticker {
+  position:absolute;
+  left:var(--sx);
+  top:var(--sy);
+  translate:-50% -50%;
+  width:var(--sw);
+  border-radius:6%;
+  line-height:0;
+  cursor:grab;
+  transition:none;
+  touch-action:none;
+  -webkit-touch-callout:none;
+}
+.sticker img {
+  width:100%;
+  rotate:var(--turn);
+  filter:drop-shadow(.04cqw .16cqw .11cqw #502d1842);
+  transition: transform .22s var(--ease),filter .22s var(--ease),rotate .3s var(--ease);
+}
+.sticker:focus-visible {
+  outline:2px dashed #39577a;
+  outline-offset:5px;
+}
+.sticker:active { scale:1; }
+.sticker.held, body.lifting { cursor:grabbing; }
+.sticker.held img {
+  transform: translateY(-4%) scale(1.11) rotate(-4deg);
+  filter:drop-shadow(.45cqw 1.2cqw .64cqw #4739334f);
+}
+.journal-tools {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:10%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(66px,10vw,175px);
+  pointer-events:none;
+}
+.desk-link {
+  pointer-events:auto;
+  padding:0 16px;
+  gap:7px;
+  min-height:40px;
+  background:#fff7e6;
+  color:#284866;
+  letter-spacing:.075em;
+  font:500 clamp(13px,1.04vw,16px)/1.3 'STKaiti', KaiTi,serif;
+  rotate:-2deg;
+  box-shadow:0 2px 4px #2d37422b;
+  border-radius:2px;
+  transition:transform .19s var(--ease);
+}
+#restore { rotate:1.5deg; }
+#restore:disabled { color:#53687b; cursor:default; }
+.desk-link:focus-visible, #to-book:focus-visible { outline:3px solid #174b89; outline-offset:2px; }
+@media(hover:hover) {
+  .sticker:not(.held):hover img { transform:translateY(-2.8%) scale(1.05); filter:drop-shadow(.3cqw .5cqw .36cqw #6f472947); }
+  .desk-link:not(:disabled):hover { transform:translateY(-3px) rotate(-2deg); }
+  #to-book:hover { color:#182e41; }
+}
+@media (min-aspect-ratio:8/5) {
+  .desk { width:max(100%,237vh); width:max(100%,237dvh); left:50%; translate:-50%; }
+  .spread { left:28.04%; width:44.28%; top:7.57%; height:81.2%; }
+}
+@media (max-aspect-ratio:11/10) {
+  #journal { min-height:99vw; }
+  .desk { --frame:max(100%,165vw); }
+  .desktop-photo {
+    height:var(--frame);
+    top:50%;
+    translate:0 -50%;
+  }
+  .spread {
+    left:8.08%;
+    width:84.91%;
+    height:calc(.3559 * var(--frame));
+    top:calc(50% - .189 * var(--frame));
+  }
+  .journal-tools {
+    height:44px;
+    top:calc(50% + .254 * var(--frame));
+    gap:clamp(22px,5vw,58px);
+  }
+  .desk-link { font-size:15px; }
+  .sticker::before {
+    content:""; position:absolute; min-width:44px; min-height:44px;
+    width:100%; height:100%; left:50%; top:50%; translate:-50% -50%;
+  }
+}
+@media (max-width:540px) and (max-aspect-ratio:11/10) {
+  .diary-lines {font-size:4.25cqw;left:54.6%;letter-spacing:0;}
+  .move-hint { font-size:3.5cqw; }
+  .desk-link { font-size:14px; padding:0 12px; }
+}
+@media (max-height:540px) and (min-aspect-ratio:11/10) {
+  .desk-link { font-size:12px; min-height:30px; padding:0 10px; }
+  .journal-tools { gap:65px; bottom:env(safe-area-inset-bottom); }
+}
+@media (max-height:450px) and (max-width:500px) {
+  #to-book { font-size:0; width:46px; padding:0; gap:0; }
+  #to-book svg { width:15px; height:15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  #to-book svg { animation:none; }
+  .sticker img, .desk-link { transition:none; }
+}
