@@ -1,0 +1,131 @@
+/* The colour of the water changes without dimming the objects on top. */
+.tinted .sea { filter: url(#light); }
+#writing {
+  pointer-events:none;
+  opacity:.83;
+  --groove:drop-shadow(0 -1px .35px #804917) drop-shadow(.6px 1.8px .4px #ffffdc);
+  filter:var(--groove);
+}
+.on-sand { cursor:crosshair; }
+.water-tint, .afterglow, .moonlight { transition: opacity .84s ease-in-out; }
+.afterglow, .moonlight { opacity:0; }
+.afterglow {
+  background:
+    radial-gradient(ellipse 22% 49% at 13% 11%, #ffdd88a6, #ffc59540 47%, transparent 98%),
+    linear-gradient(178deg,#74315a52,#d65c6820 27%,#ffc08641 48%,transparent 69%);
+}
+.moonlight {
+  background:
+    radial-gradient(ellipse 35% 62% at 78% 19%,#97dcff3b,transparent),
+    linear-gradient(168deg,#343e981a 5%,#6282f926 25%,#83d6ff28 53%,#e4ceff14);
+}
+[data-phase="sunset"] .water-tint, [data-phase="blue"] .water-tint { opacity:0; }
+[data-phase="sunset"] .afterglow, [data-phase="blue"] .moonlight { opacity:1; }
+[data-phase="sunset"] h1 { filter:drop-shadow(0 3px 4px #7b435273); }
+[data-phase="blue"] #sunlight { filter:drop-shadow(0 0 5px #cbfcff); }
+[data-phase="blue"] #writing { filter:var(--groove) hue-rotate(185deg) saturate(.6); }
+[data-phase="blue"] :is(.shell,#bottle) .item {
+  filter:drop-shadow(1px 2px 1px #39357947) drop-shadow(3px 6px 6px #384e934f);
+}
+[data-phase="blue"] #wind { background-color:#f5f8ffea; color:#224582; }
+#daylight :is(img,svg) {
+  position:absolute;
+  width:100%;
+  height:100%;
+  stroke-width:3.4;
+  opacity:0;
+  rotate:-22deg;
+  scale:.64;
+  transition: opacity .35s, rotate .49s var(--ease), scale .46s var(--ease);
+}
+[data-phase="day"] #daylight img, [data-phase="sunset"] #daylight .sunset,
+[data-phase="blue"] #daylight .moon { opacity:1; rotate:-4deg; scale:1; }
+#daylight:focus-visible { outline-color: white; }
+@media (hover:hover) {
+  #daylight:hover { scale:1.12; }
+}
+#bottle::after {
+  content:"";
+  position:absolute;
+  width:19%;
+  aspect-ratio:1;
+  left:24%;
+  top:47%;
+  background:white;
+  clip-path: polygon(50% 0,61% 39%,95% 50%,61% 61%,50% 100%,39% 61%,5% 50%,39% 39%);
+  animation:flash 3.6s ease-out infinite;
+  pointer-events:none;
+}
+.frozen #bottle::after { animation-play-state:paused; }
+.frozen :is(.afterglow,.moonlight,.water-tint), .frozen #daylight :is(img,svg) { transition:none; }
+
+/* A little piece of sea mail. Align the baselines to the paper ruling. */
+#letter { overflow:auto; padding: min(12vh,78px) 0; }
+#letter::backdrop { background:#14395857; backdrop-filter:blur(9px); }
+#letter .close { position:fixed; z-index:1; }
+.paper {
+  width:min(87vw, 505px);
+  position:relative;
+  transform:rotate(-1.5deg);
+  padding:3.45em 2.15em 1.5em;
+  color:#235476;
+  background-color:#fffaf0;
+  background-image:
+    radial-gradient(ellipse at 22% 80%, #f2ca8d20, transparent 58%),
+    repeating-linear-gradient(transparent 0 calc(2em - 1px),#78abbe41 calc(2em - 1px) 2em);
+  background-position: 0 0, 0 1.12em;
+  box-shadow:inset 0 0 25px #d9ae6933,0 2px 5px #5f45271a, 0 18px 50px #29426033;
+  border-radius:3px 1px 5px 2px;
+  font:clamp(15px,4.2vw,22px)/2 STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;
+  letter-spacing:.035em;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.paper::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.09;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 145 145'%3E%3Cfilter id='p'%3E%3CfeTurbulence baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' opacity='.86' d='M0 0h145v145H0z'/%3E%3C/svg%3E") 0 0/145px 145px;
+}
+#greeting { margin:0; font:inherit; font-weight:bold; }
+#note { margin:2em 0 1.42em; white-space:pre-line; }
+.signature {
+  margin-right:.18em;
+  display:flex;
+  align-items:center;
+  justify-content:end;
+  gap:.25em;
+  font:italic 1.26em/1.5 "Segoe Print","Snell Roundhand",Georgia,cursive;
+  rotate:-4deg;
+}
+.signature svg { width:.83em; stroke:#df7761; fill:none; stroke-width:2; rotate:13deg; }
+.postage {
+  position:absolute; right:1.17em; top:.85em; width:3.45em; height:4.05em;
+  rotate:7deg; filter:drop-shadow(1px 2px 1px #b07c4926);
+}
+.stamp {
+  width:100%; height:100%; background:#fff;
+  mask: linear-gradient(black,black) center / calc(100% - .3em) calc(100% - .3em) no-repeat,
+        radial-gradient(circle at .12em .12em, transparent .1em, black .115em) -.12em -.12em/.43em .45em;
+  position:relative;
+}
+.stamp::before {
+  content:""; position:absolute; inset:.27em; background:linear-gradient(150deg,#a7daee,#dceffa);
+  border:1px solid #92c8de; box-shadow:inset 0 0 0 .1em #dcf2fb;
+}
+.stamp img { position:absolute; width:73%; top:19%; left:14%; rotate:-15deg; }
+.postage svg {
+  position:absolute; fill:none; stroke:#365f84; stroke-width:1.35; stroke-linecap:round;
+  opacity:.71; width:6.12em; top:1.16em; right:1.4em; rotate:-16deg;
+}
+@media (max-width:540px) {
+  .paper { padding:3.45em 1.26em 1.5em; }
+}
+@media (max-height:510px) {
+  #letter { padding:12px 0; }
+  .paper { width:min(77vw,420px); font-size:clamp(14px,4.2vh,18px); }
+  #note { margin:1em 0 .55em; }
+  .postage { font-size:.8em; }
+}

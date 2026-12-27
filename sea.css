@@ -1,4 +1,5 @@
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 :root {
   color-scheme: light;
   font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -50,8 +51,11 @@ button svg {
   height: 100vh;
   height: 100dvh;
   min-height: 295px;
+  touch-action: pinch-zoom;
+  -webkit-user-select:none;
+  user-select:none;
 }
-.landscape, #surf, .water-tint, #sunlight, #collection {
+.landscape, .sea, #surf, .water-tint, .afterglow, .moonlight, #sunlight, #writing, #collection {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -98,9 +102,11 @@ header {
   z-index: 3;
   pointer-events: none;
 }
-.sun {
+#daylight {
   width: clamp(51px,4.3vw,78px);
-  transform: rotate(-5deg);
+  height: max(44px,3.5vw);
+  pointer-events:auto;
+  color: #fffdf2;
   filter: drop-shadow(0 2px 3px #12536955);
 }
 .controls { display: flex; gap: 12px; pointer-events: auto; }
@@ -141,7 +147,7 @@ h1 {
 }
 h1 img { width:100%; }
 #collection { pointer-events: none; }
-.shell {
+:is(.shell, #bottle) {
   position: absolute;
   left: var(--x);
   top: var(--y);
@@ -151,7 +157,7 @@ h1 img { width:100%; }
   outline-offset: 6px;
   pointer-events: auto;
 }
-.shell .item {
+:is(.shell, #bottle) .item {
   display: block;
   width: 100%;
   filter: drop-shadow(1px 2px 1.2px #5e310f45) drop-shadow(4px 7px 5px #8d521f45);
@@ -167,10 +173,10 @@ h1 img { width:100%; }
   transition: opacity .22s;
 }
 .explored .hint { opacity: 0; }
-.shell[inert] { pointer-events:none; }
+:is(.shell, #bottle)[inert] { pointer-events:none; }
 @media (hover: hover) and (pointer:fine) {
   .glass:hover { background-color: #ffffff3d; }
-  .shell:hover .item {
+  :is(.shell, #bottle):hover .item {
     transform: translateY(-7%) scale(1.105) rotate(-6deg);
     filter: drop-shadow(1px 4px 2px #5e310f30) drop-shadow(5px 12px 6px #8d521f4f);
   }
@@ -248,13 +254,13 @@ figcaption { letter-spacing:.22em; padding-left:.22em; margin-top:5vh; color:#10
   :root { --pad:20px; --top:max(19px,env(safe-area-inset-top)); }
   #sound { padding: 0 13px; gap:7px; }
   .controls { gap:9px; }
-  .sun { width: 45px; }
+  #daylight { width: 45px; }
 }
 @media(max-height: 510px) and (min-aspect-ratio:4/5) {
   :root { --pad:16px; --top:12px; }
   #sound { padding:0 11px; gap:6px; }
   .controls { gap:7px; }
-  .sun { width:44px; }
+  #daylight { width:44px; }
   .hint { width: 84px; top:100%; left:4%; }
   #wind { bottom: max(2%,calc(env(safe-area-inset-bottom) + 4px)); min-height:47px; font-size:.9rem; padding:0 14px; }
 }
@@ -270,6 +276,6 @@ figcaption { letter-spacing:.22em; padding-left:.22em; margin-top:5vh; color:#10
   #wind span { display:none; }
 }
 @media(prefers-reduced-motion: reduce) {
-  button,.shell .item,.hint { transition:none; }
+  button,:is(.shell,#bottle) .item,.hint { transition:none; }
   #sound[aria-pressed="true"] path { animation:none; }
 }

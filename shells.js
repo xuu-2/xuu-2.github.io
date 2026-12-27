@@ -1,6 +1,6 @@
 // The view owns persistent finds. A tide adds its own arrivals and only
 // removes the shells that the returning water actually carries back out.
-window.makeCollection = function makeCollection(ocean, onPick) {
+window.makeCollection = function makeCollection(ocean, onPick, readLetter) {
   'use strict';
   const root = document.querySelector('#collection');
   const wind = document.querySelector('#wind');
@@ -15,10 +15,11 @@ window.makeCollection = function makeCollection(ocean, onPick) {
     spiral: {name:'丁香螺', size:.76, angle:-24},
     conch:  {name:'金色海螺', size:1.09, angle:13},
     blue:   {name:'碧海贝', size:.87, angle:21},
-    auger:  {name:'条纹塔螺', size:.88, angle:-12}
+    auger:  {name:'条纹塔螺', size:.88, angle:-12},
+    bottle: {name:'漂流瓶', size:1.12, angle:0}
   };
-  const types = Object.keys(finds);
-  for (const id of types) {
+  const types = Object.keys(finds).filter(id=>id!=='bottle');
+  for (const id of Object.keys(finds)) {
     const img = new Image();
     img.src = 'assets/' + id + '.webp';
   }
@@ -30,6 +31,8 @@ window.makeCollection = function makeCollection(ocean, onPick) {
   let w, h, unit, limits, capacity;
   let shells = [], wave = null, incoming = [], outgoing = [];
   let nextSwell = 0, pending = false;
+  let tidesUntilLetter = 1, letterIndex = 0;
+  const isShell = s => s.id!=='bottle';
   function measure() {
     w = root.clientWidth;
     h = root.clientHeight;
@@ -44,7 +47,9 @@ window.makeCollection = function makeCollection(ocean, onPick) {
   function make(id) {
     const item = finds[id];
     const button = document.createElement('button');
-    button.className = 'shell';
+    const bottle = id==='bottle';
+    if (bottle) button.id='bottle';
+    else button.className = 'shell';
     button.type = 'button';
     button.dataset.id = id;
     button.setAttribute('aria-haspopup','dialog');
@@ -52,12 +57,13 @@ window.makeCollection = function makeCollection(ocean, onPick) {
     button.innerHTML = '<span class="item"><img alt="" draggable="false"></span>';
     const image = button.querySelector('img');
     image.src = 'assets/'+id+'.webp';
-    button.addEventListener('click', () => onPick(button,item.name));
+    if (bottle) button.addEventListener('click', () => readLetter(button));
+    else button.addEventListener('click', () => onPick(button,item.name));
     const other = shells.find(s=>s.id===id);
-    const rotation = other ? other.rotation+pick([-1,1])*random(52,116) : item.angle + random(-61,65);
+    const rotation = bottle ? random(-24,26) : other ? other.rotation+pick([-1,1])*random(52,116) : item.angle + random(-61,65);
     button.style.setProperty('--rot',rotation+'deg');
-    return {id,button,image,rotation, scale:item.size*random(.78,1.12), age:0,
-      spin:random(36,94)*pick([-1,1]), slip:random(-1,1), lag:random(.015,.13)};
+    return {id,button,image,rotation, scale:bottle ? item.size : item.size*random(.78,1.12), age:0,
+      spin:(bottle ? 25 : random(36,94))*pick([-1,1]), slip:random(-1,1), lag:random(.015,.13)};
   }
 
   function free(x,y,r,others,pad) {
@@ -105,7 +111,7 @@ window.makeCollection = function makeCollection(ocean, onPick) {
   function add(arriving) {
     const unused = types.filter(id=>!shells.some(s=>s.id===id));
     const id = !shells.length ? 'pink' : pick(unused.length ? unused :
-      outgoing.map(s=>s.id).filter(id=>!incoming.some(s=>s.id===id)));
+      outgoing.filter(isShell).map(s=>s.id).filter(id=>!incoming.some(s=>s.id===id)));
     if (!id) return false;
     const s=make(id);
     // An incoming shell needs clear sand even before the backwash starts.
@@ -155,30 +161,47 @@ window.makeCollection = function makeCollection(ocean, onPick) {
       add(false);
       n=pick([2,3,3]);
     } else {
-      const count = shells.length;
+      const ordinary = shells.filter(isShell);
+      const count = ordinary.length;
       // Nearer, smaller finds are easier to dislodge. Older ones also have
       // a chance so that a heavy shell doesn't stay forever.
-      const rank = shells.map(s => ({
+      const rank = ordinary.map(s => ({
         s, weight:(wave.peak(s.x/w)*h-s.y)/h + random(-.065,.065)
           + .029*min(s.age,8) - .032*s.scale
       })).sort((a,b)=>b.weight-a.weight);
-      const take = min(count-2,kind==='ambient' ? 1 : pick(count>=5 ? [1,2,2,3] : [1,1,2]));
+      const take = max(0,min(count-2,kind==='ambient' ? 1 : pick(count>=5 ? [1,2,2,3] : [1,1,2])));
       outgoing=rank.slice(0,take).map(r=>r.s);
       const keep=count-outgoing.length;
-      const room=capacity-keep;
+      const bottle=shells.find(s=>!isShell(s));
+      if (bottle && bottle.age>=1 && (bottle.age>=2 || Math.random()<.55)) {
+        outgoing.push(bottle);
+        tidesUntilLetter=pick([2,3,4]);
+      } else if (!bottle && --tidesUntilLetter<=0) {
+        const letter=make('bottle');
+        if (place(letter,shells,true) || place(letter,shells,false)) {
+          letter.button.dataset.note=letterIndex++;
+          incoming.push(letter);
+          shells.push(letter);
+          root.appendChild(letter.button);
+        }
+      }
+      const room=capacity-(shells.length-outgoing.length);
       n=min(room,max(3-keep, kind==='ambient' ? pick([1,1,2]) : pick([1,2,2,3])));
     }
     for (let i=0; i<n; ++i) if (!add(true)) break;
-    if (!incoming.length && kind!=='intro') {
+    if (!incoming.some(isShell) && kind!=='intro') {
       // On a very narrow screen a crowded beach can require a smaller wash.
-      outgoing=outgoing.slice(0,1);
+      outgoing=outgoing.filter((s,i)=>!isShell(s) || i===0);
       const available=shells.filter(s=>!outgoing.includes(s));
       const s=make(pick(types.filter(id=>!available.some(o=>o.id===id))));
       if (place(s,available,true)) {
         incoming.push(s); shells.push(s); root.appendChild(s.button);
-      } else outgoing=[];
+      } else outgoing=outgoing.filter(s=>!isShell(s));
     }
-    if (shells.length-outgoing.length<3) outgoing=outgoing.slice(0,max(0,shells.length-3));
+    if (shells.filter(isShell).length-outgoing.filter(isShell).length<3) {
+      const spare=max(0,shells.filter(isShell).length-3);
+      outgoing=outgoing.filter((s,i)=>!isShell(s) || i<spare);
+    }
     reachFinds();
     for (const s of incoming) {
       s.button.inert = true;
@@ -199,8 +222,9 @@ window.makeCollection = function makeCollection(ocean, onPick) {
       s.image.style.removeProperty('mask-image');
       b.inert = false;
     }
-    if (wave.kind==='wind') {
-      message.textContent = '冲上来'+incoming.length+'枚，退潮带走'+outgoing.length+'枚。沙滩上还留着'+shells.length+'枚。';
+    if (wave.kind==='wind' || incoming.some(s=>!isShell(s))) {
+      const note=incoming.some(s=>!isShell(s)) ? '海浪送来了一只漂流瓶，点开读信。' : '';
+      message.textContent = note+'冲上来'+incoming.filter(isShell).length+'枚贝壳，退潮带走'+outgoing.filter(isShell).length+'枚。';
     }
     wave=null;
     incoming=[]; outgoing=[];
@@ -274,7 +298,7 @@ window.makeCollection = function makeCollection(ocean, onPick) {
       else s.button.remove();
     }
     shells=placed;
-    while (shells.length<3 && add(false)) {}
+    while (shells.filter(isShell).length<3 && add(false)) {}
     setHint();
     draw(now,true);
   }
@@ -305,7 +329,8 @@ window.makeCollection = function makeCollection(ocean, onPick) {
     }
   }
   function frame(now) {
-    if (!wave && now>=nextSwell && !root.querySelector(':hover, :focus-within')) {
+    if (!wave && now>=nextSwell && !root.querySelector(':focus-visible') &&
+        !(matchMedia('(hover:hover)').matches && root.querySelector(':hover'))) {
       begin(now,'ambient');
     }
     draw(now);
