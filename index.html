@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#168dc8">
+  <meta name="description" content="Mengqi 的小小海域。听一会儿浪，吹一阵海风，捡起沙滩上的贝壳。">
+  <title>Mengqi’s Sea</title>
+  <link rel="icon" href="assets/pink.webp">
+  <link rel="preload" href="assets/shore.jpg" as="image">
+  <link rel="stylesheet" href="sea.css">
+  <script src="ocean.js" defer></script>
+  <script src="shells.js" defer></script>
+  <script src="beach.js" defer></script>
+</head>
+<body>
+  <main id="beach">
+    <div class="landscape" aria-hidden="true">
+      <img id="shore" src="assets/shore.jpg" fetchpriority="high" alt="">
+      <canvas id="surf"></canvas>
+      <div class="water-tint"></div>
+      <div id="sunlight"></div>
+    </div>
+    <header>
+      <img class="sun" src="assets/sun.svg" alt="">
+      <div class="controls">
+        <button class="glass" type="button" id="sound" aria-label="播放海浪声" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="bars" aria-hidden="true"><path d="M2 10v4"/><path d="M7 6v12"/><path d="M12 3v18"/><path d="M17 7v10"/><path d="M22 10v4"/></svg>
+          <span>听海</span>
+        </button>
+        <button class="glass" type="button" id="motion" aria-label="暂停动画" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M6.5 4.5 19 12 6.5 19.5Z"/></svg>
+        </button>
+      </div>
+    </header>
+    <h1><img src="assets/lettering.svg" alt="Mengqi’s Sea" fetchpriority="high"></h1>
+    <div class="gust" aria-hidden="true">
+      <svg viewBox="0 0 620 134" fill="none" stroke="white" stroke-linecap="round">
+        <path d="M-10 65C86 80 204 11 251 36S256 114 222 84C194 57 289 23 401 40Q513 58 625 39"/>
+        <path d="M35 103Q117 99 170 78M285 72Q313 56 394 62"/>
+      </svg>
+    </div>
+    <section id="collection" aria-label="沙滩上的贝壳"></section>
+    <button type="button" id="wind" aria-label="吹阵海风">
+      <svg viewBox="0 0 30 26" aria-hidden="true"><path d="M1.5 8.8H14c5.7 0 5-8.1-.1-7.3-1.8.2-2.5 1.3-2.8 2.5M5.5 13.5H24c5.5 0 5.8-7.6.8-7.6-2.2 0-3.3 1.3-3.6 2.8M1 18.2h14c4.9 0 4.4 6.6.3 6.6-1.8 0-2.9-.7-3.4-2.1"/></svg>
+      <span>吹阵海风</span>
+    </button>
+    <div id="status" class="sr-only" aria-live="polite"></div>
+    <dialog id="detail" aria-labelledby="specimen">
+      <button type="button" class="close glass" aria-label="放回沙滩">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+      <figure>
+        <img id="treasure" alt="">
+        <figcaption id="specimen"></figcaption>
+      </figure>
+    </dialog>
+  </main>
+</body>
+</html>

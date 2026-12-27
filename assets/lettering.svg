@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 862 226">
+  <title>Mengqi’s Sea</title>
+  <defs>
+    <filter id="brush" x="-6%" y="-10%" width="112%" height="125%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".31 .35" numOctaves="3" seed="9" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="3.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="spark" d="M0-19C2-6 4-3 14 0 4 2 2 6 0 18-2 6-4 2-14 0-4-3-2-6 0-19Z"/>
+    <path id="e" d="M10 35C31 37 48 21 44 10 40-2 23 1 14 12 1 27-3 50 14 56 26 61 42 53 51 42" fill="none" stroke-width="14"/>
+  </defs>
+  <g fill="#fffdf4" stroke="#fffdf4" stroke-linecap="round" stroke-linejoin="round" filter="url(#brush)">
+    <g transform="translate(54,0) rotate(-3 215 110) scale(.97 1)">
+      <path stroke="none" d="M9 131C10 109 19 53 27 33 30 24 42 21 47 33 54 51 57 71 60 88 69 70 84 39 92 29 98 20 110 22 111 33 110 59 104 100 109 124 113 139 95 144 91 131 86 115 90 85 91 64 82 80 73 100 66 113 62 120 53 120 50 112 44 95 41 74 37 59 32 84 28 114 26 132 25 145 8 145 9 131Z"/>
+      <use href="#e" transform="translate(121 77) rotate(-4) scale(.93 1)"/>
+      <path fill="none" stroke-width="15.5" d="M192 77Q191 104 188 130C194 106 210 69 224 78 237 86 216 131 238 128"/>
+      <path stroke-width="14.5" fill="none" d="M294 86C291 74 280 74 272 80 257 91 249 115 259 124 272 136 295 104 299 79 296 112 289 166 267 175 251 181 236 161 255 151Q275 139 302 132"/>
+      <path stroke-width="15" fill="none" d="M360 85C353 71 339 79 330 91 317 108 318 127 330 129 348 132 360 101 365 81 360 104 353 157 357 177"/>
+      <path stroke-width="16.5" fill="none" d="M393 84C387 116 388 139 405 127"/>
+      <path stroke="none" fill="#ffdf82" d="M398 64C392 60 374 46 386 39 391 35 398 39 400 46 405 33 419 36 417 44 416 52 406 61 398 64Z"/>
+      <path stroke="none" d="M424 70Q429 55 427 46C425 35 443 34 442 46Q441 62 430 73C426 77 421 75 424 70Z"/>
+      <path stroke-width="15" fill="none" d="M483 88C494 71 460 71 451 84 441 100 483 105 478 121 475 134 446 140 437 127"/>
+    </g>
+    <g transform="translate(12,-2) rotate(3 690 90)">
+      <path stroke="none" d="M625 62C631 44 626 36 610 41 590 46 576 59 583 69 591 80 628 85 633 106 640 135 602 153 574 143 555 137 550 121 561 115 564 113 568 114 571 118 582 136 620 126 615 111 611 96 565 96 563 70 560 44 601 18 628 24 645 28 650 48 641 65 636 76 621 72 625 62Z"/>
+      <use href="#e" transform="translate(651 79) rotate(-7) scale(.91 1.02)"/>
+      <path fill="none" stroke-width="15" d="M760 85C749 66 726 88 721 108 713 140 745 147 766 81 763 107 755 145 782 124"/>
+      <path stroke="none" d="M573 172Q664 148 768 162 785 166 771 168C683 164 656 166 580 179 569 181 565 175 573 172Z"/>
+    </g>
+    <g stroke="none">
+      <use href="#spark" transform="translate(31,92) rotate(-12)"/>
+      <use href="#spark" transform="translate(55,62) scale(.52)"/>
+      <use href="#spark" transform="translate(829,123) rotate(8) scale(.9)"/>
+      <use href="#spark" transform="translate(809,153) scale(.45)"/>
+    </g>
+    <path d="M777 54Q782 46 786 36M797 68Q807 61 816 57M77 20Q74 14 70 8M61 33Q54 27 46 25" fill="none" stroke-width="5.5"/>
+  </g>
+</svg>
