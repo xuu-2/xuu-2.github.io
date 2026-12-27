@@ -43,7 +43,12 @@
     const image=new Image();
     image.alt='';
     image.draggable=false;
-    image.loading='lazy';
+    if (id==='pudding') {
+      // Never flash the surprise before the sticker covering it arrives.
+      image.onload=()=>{ card.hidden=false; };
+    } else {
+      image.loading='lazy';
+    }
     image.src='assets/journal/rouge/'+id+'.webp';
     button.style.setProperty('--sw',w+'%');
     button.append(image);
