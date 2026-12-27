@@ -28,8 +28,8 @@
     camera.style.transform='';
     const box=sheet.getBoundingClientRect();
     const [iw,ih,cx,cy,dx,dy,ex,ey] = portrait.matches
-      ? [941,1672,250,726,215,-31,30,206]
-      : wide.matches ? [1983,793,750,284,231,-36,32,219]
+      ? [941,1672,250,730,218,-33,30,208]
+      : wide.matches ? [1983,793,749,280,232,-38,36,223]
         : [1536,1024,468,366,294,-44,38,283];
     const sx=box.width/iw, sy=box.height/ih;
     const w=beach.clientWidth, h=beach.clientHeight;

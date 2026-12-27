@@ -1,11 +1,11 @@
 @font-face {
   font-family: 'Sea Pen';
-  src: url('assets/journal/fonts/labelleaurore.woff2') format('woff2');
+  src: url('assets/journal/fonts/labelleaurore.woff2?v=5') format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: 'Sea Ink';
-  src: url('assets/journal/fonts/longcang.woff2') format('woff2');
+  src: url('assets/journal/fonts/longcang.woff2?v=5') format('woff2');
   font-display: swap;
 }
 html { scroll-behavior:smooth; }
@@ -50,7 +50,7 @@ html:has(dialog[open]) { overflow:hidden; }
   height:100vh;
   height:100dvh;
   min-height:300px;
-  background-color:#90a7bf;
+  background-color:#621521;
   overflow:hidden;
   isolation:isolate;
   outline:none;
@@ -60,8 +60,8 @@ html:has(dialog[open]) { overflow:hidden; }
   height:100%;
   margin:auto;
   position:relative;
-  background:#a3b4c3;
-  color:#204266;
+  background:#751927;
+  color:#812030;
   user-select:none;
   -webkit-user-select:none;
   -webkit-touch-callout:none;
@@ -89,7 +89,7 @@ html:has(dialog[open]) { overflow:hidden; }
 .ink {
   pointer-events:none;
   mix-blend-mode:multiply;
-  color:#214e7a;
+  color:#971b30;
   font: 400 3.4cqw/1.05 'Sea Pen', 'Segoe Print', cursive;
 }
 .ink > :not(svg) {
@@ -98,22 +98,12 @@ html:has(dialog[open]) { overflow:hidden; }
   font-weight:400;
   white-space:nowrap;
 }
-.caption { left:12.9%; top:53%; rotate:-8.25deg; font-size:2.9cqw; }
-.ink h2 { left:55.4%; top:10%; rotate:-5deg; font-size:7.25cqw; }
-.diary-lines, .move-hint { font-family:'Sea Ink',KaiTi,STKaiti,serif; }
-.diary-lines {
-  left:56%;
-  top:26.6%;
-  font-size:3.72cqw;
-  line-height:7.98cqh;
-  letter-spacing:.025em;
-  rotate:-.8deg;
-}
-.autograph { left:55.8%; top:54%; rotate:-6deg; font-size:4.5cqw; }
-.move-hint { left:21.3%; top:66.9%; rotate:-4deg; font-size:3.1cqw; }
+.caption { left:13.7%; top:55%; rotate:-8.25deg; font-size:3.4cqw; }
+.ink h2 { left:56.4%; top:8.6%; rotate:-4deg; font-size:7.16cqw; }
 .ink-doodles { fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; }
-.red-ink { stroke:#bc5448; }
+#stickers { pointer-events:none; }
 .sticker {
+  pointer-events:auto;
   position:absolute;
   left:var(--sx);
   top:var(--sy);
@@ -133,7 +123,7 @@ html:has(dialog[open]) { overflow:hidden; }
   transition: transform .22s var(--ease),filter .22s var(--ease),rotate .3s var(--ease);
 }
 .sticker:focus-visible {
-  outline:2px dashed #39577a;
+  outline:2px dashed #932539;
   outline-offset:5px;
 }
 .sticker:active { scale:1; }
@@ -160,17 +150,18 @@ html:has(dialog[open]) { overflow:hidden; }
   gap:7px;
   min-height:40px;
   background:#fff7e6;
-  color:#284866;
+  color:#77182a;
   letter-spacing:.075em;
   font:500 clamp(13px,1.04vw,16px)/1.3 'STKaiti', KaiTi,serif;
   rotate:-2deg;
-  box-shadow:0 2px 4px #2d37422b;
+  box-shadow:0 2px 4px #42121657, inset 0 0 0 3px #fff7e6, inset 0 0 0 4px #c98f723d;
   border-radius:2px;
   transition:transform .19s var(--ease);
 }
 #restore { rotate:1.5deg; }
-#restore:disabled { color:#53687b; cursor:default; }
-.desk-link:focus-visible, #to-book:focus-visible { outline:3px solid #174b89; outline-offset:2px; }
+#restore:disabled { color:#875954; cursor:default; }
+.desk-link:focus-visible { outline:3px solid #ffe6c8; outline-offset:2px; }
+#to-book:focus-visible { outline:3px solid #174b89; outline-offset:2px; }
 @media(hover:hover) {
   .sticker:not(.held):hover img { transform:translateY(-2.8%) scale(1.05); filter:drop-shadow(.3cqw .5cqw .36cqw #6f472947); }
   .desk-link:not(:disabled):hover { transform:translateY(-3px) rotate(-2deg); }
@@ -200,14 +191,12 @@ html:has(dialog[open]) { overflow:hidden; }
     gap:clamp(22px,5vw,58px);
   }
   .desk-link { font-size:15px; }
-  .sticker::before {
+  .sticker::before, #reservation::before {
     content:""; position:absolute; min-width:44px; min-height:44px;
     width:100%; height:100%; left:50%; top:50%; translate:-50% -50%;
   }
 }
 @media (max-width:540px) and (max-aspect-ratio:11/10) {
-  .diary-lines {font-size:4.25cqw;left:54.6%;letter-spacing:0;}
-  .move-hint { font-size:3.5cqw; }
   .desk-link { font-size:14px; padding:0 12px; }
 }
 @media (max-height:540px) and (min-aspect-ratio:11/10) {
@@ -217,6 +206,61 @@ html:has(dialog[open]) { overflow:hidden; }
 @media (max-height:450px) and (max-width:500px) {
   #to-book { font-size:0; width:46px; padding:0; gap:0; }
   #to-book svg { width:15px; height:15px; }
+}
+/* A tiny reservation slip is tucked under the caramel pudding. */
+#reservation {
+  position:absolute;
+  left:72%;
+  top:85%;
+  translate:-50% -50%;
+  rotate:-8deg;
+  width:12cqw;
+  height:7cqw;
+  border-radius:.3cqw;
+  color:#981a32;
+  background:#fff7e6;
+  box-shadow:0 .15cqw .4cqw #692e1c4d, inset 0 0 0 .45cqw #fff7e6, inset 0 0 0 .56cqw #b56557;
+  font:400 2.4cqw/1 'Sea Pen', cursive;
+  gap:.7cqw;
+}
+.reel #reservation { opacity:var(--stickers,1); }
+#reservation svg { width:2.8cqw; height:2.1cqw; }
+#reservation span { margin-top:.65cqw; }
+#reservation:focus-visible { outline:2px dashed #8b1c2e; z-index:20; }
+#invitation { overflow:auto; padding:70px 0; }
+#invitation::backdrop { background:#3607106e; backdrop-filter:blur(9px); }
+#invitation .close { position:fixed; z-index:1; background-color:#65142280; }
+.supper {
+  position:relative;
+  width:min(84vw,435px);
+  background:radial-gradient(ellipse,#fffdf5,#fff4dc);
+  box-shadow:0 12px 34px #38031054, inset 0 0 0 8px #fff4dc, inset 0 0 0 9px #b67c54,
+    inset 0 0 0 12px #fff4dc, inset 0 0 0 13px #b67c5473;
+  transform:rotate(-2deg);
+  padding:3.1em 1.65em 1.65em;
+  font:clamp(16px,4.7vw,22px)/1.5 'Sea Ink', KaiTi,serif;
+  color:#801e2c;
+  text-align:center;
+}
+.supper img { position:absolute; width:27%; top:0; left:50%; translate:-50% -44%; rotate:4deg; filter:drop-shadow(0 3px 3px #5b070e33); }
+.supper h2 { margin:0; font:400 2.75em/1.2 'Sea Pen',cursive; }
+.booking {
+  display:flex; align-items:center; justify-content:space-between;
+  border-block:1px solid #ae735a80;
+  padding:.55em 0;
+  font:400 .82em/1.4 'STKaiti', KaiTi, Georgia,serif;
+  letter-spacing:.08em;
+}
+.supper p { font-size:1.18em; line-height:1.7; margin:.9em 0 .36em; }
+.signed { font:400 1.19em 'Sea Pen',cursive; text-align:right; rotate:-4deg; }
+@media (max-height:540px) {
+  #invitation { padding:44px 0 16px; }
+  .supper {
+    width:min(84vw,435px,90dvh);
+    font-size:clamp(15px,4.8dvh,22px);
+    padding:2.4em 1.45em 1.2em;
+  }
+  .supper p { margin:.6em 0 .2em; }
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

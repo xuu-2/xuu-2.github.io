@@ -3,20 +3,35 @@
   const layer = document.getElementById('stickers');
   const message = document.getElementById('sticker-message');
   const reset = document.getElementById('restore');
-  const key = 'mengqi.journal.stickers.1';
+  const key = 'mengqi.journal.souvenir.1';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // Centres and widths are fractions of the paper, independent of the desk crop.
   const designs = [
-    ['bow','蓝格蝴蝶结', 7.6,16.5,13.2,-16],
-    ['butterfly','蓝蝴蝶', 40.8,12.5,10.8,18],
-    ['flowers','勿忘我', 37.8,52.9,15.6,12],
-    ['lighthouse','灯塔', 11.9,80,17.6,-7],
-    ['crab','小螃蟹', 33,86.4,14,9],
-    ['stamp','帆船邮票', 91.25,14.4,10.7,10],
-    ['starfish','海星', 57.9,78.8,9.6,-8],
-    ['pearl','珍珠贝', 68.4,88.6,12.2,12],
-    ['kitten','水手小猫', 85.2,77,19.3,6]
+    ['bow','丝绒蝴蝶结', 8.2,16.5,13.6,-17],
+    ['heart','长翅膀的爱心', 41.5,11.8,10.4,15],
+    ['paw','粉色猫爪', 43.2,28.5,6.1,26],
+    ['rose','红玫瑰', 38.3,51.3,15.6,-6],
+    ['bistro','红雨篷的 Souvenir 餐厅', 13.3,80.3,19.5,-5],
+    ['kitten','暹罗猫', 35.5,83.2,22.5,5],
+    ['clock','金色怀表', 91.7,14.3,11.8,9],
+    ['letter','火漆信封', 58.2,36,10.6,-8],
+    ['cherries','樱桃', 58.7,61.5,9.5,-14],
+    ['wine','红酒', 91.5,47.2,11.4,9],
+    ['cups','暖饮一对', 90.2,83,13.7,7],
+    ['victor','抱着粉兔子的李泽言', 75.1,43.5,22.8,-3],
+    ['pudding','藏着预约卡的焦糖布丁', 71.7,81.3,17.8,4]
   ];
+  const card=document.getElementById('reservation');
+  const invitation=document.getElementById('invitation');
+  card.onclick=()=>{
+    invitation.showModal();
+    if (!reduced.matches) invitation.querySelector('.supper').animate([
+      {transform:'translateY(26px) rotate(5deg) scale(.88)',opacity:0},
+      {transform:'rotate(-2deg)',opacity:1}
+    ],{duration:380,easing:'cubic-bezier(.16,.8,.25,1)'});
+  };
+  invitation.querySelector('.close').onclick=()=>invitation.close();
+  invitation.onclick=e=>{ if (e.target===invitation) invitation.close(); };
   const papers = designs.map(([id,label,x,y,w,angle],index)=>{
     const button=document.createElement('button');
     button.type='button';
@@ -29,7 +44,7 @@
     image.alt='';
     image.draggable=false;
     image.loading='lazy';
-    image.src='assets/journal/stickers/'+id+'.webp';
+    image.src='assets/journal/rouge/'+id+'.webp';
     button.style.setProperty('--sw',w+'%');
     button.append(image);
     layer.append(button);
@@ -167,6 +182,6 @@
     }
     try { localStorage.removeItem(key); } catch {}
     reset.disabled=true;
-    message.textContent='九张贴纸都已归位。';
+    message.textContent='贴纸都已归位。';
   });
 })();
