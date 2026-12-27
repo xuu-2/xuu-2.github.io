@@ -1,0 +1,56 @@
+/* With no script, or with reduced motion, both sections stay in normal flow. */
+.desk-frame, .desk-camera { height:100%; }
+.print-edge { display:none; }
+.reel .viewfinder {
+  position:sticky;
+  top:0;
+  z-index:1;
+  isolation:isolate;
+  overflow:clip;
+}
+.reel .viewfinder[inert] { pointer-events:none; }
+.reel #beach { scroll-margin-top:250vh; }
+.reel #journal {
+  min-height:0;
+  margin-top:24vh;
+  margin-top:24svh;
+}
+.reel .desk-frame {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+}
+.reel .desk-camera { transform-origin:0 0; }
+.reel .print-edge {
+  display:block;
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background:#fff9eb;
+  box-shadow:0 3px 5px #62402138, 0 18px 40px #49240036;
+  pointer-events:none;
+}
+.reel .viewfinder.past-shore { opacity:0; }
+.reel .viewfinder:not(.past-shore) #beach,
+.reel .desk-camera { will-change:transform; }
+.reel .in-flight #beach :is(header,#wind,#to-book) {
+  opacity:var(--controls);
+}
+.reel .in-flight #beach h1 {
+  opacity:var(--name);
+  translate:0 var(--lift);
+}
+.reel .in-flight #beach :is(#collection,#writing,.gust,#crab,.crab-tracks) {
+  opacity:var(--finds);
+}
+.reel .ink { opacity:var(--ink); }
+.reel #stickers { opacity:var(--stickers); }
+.reel .journal-tools {
+  opacity:var(--tools);
+  translate:0 var(--tools-y);
+}
+@media (max-aspect-ratio:11/10) {
+  .reel #journal { margin-top:4svh; }
+}

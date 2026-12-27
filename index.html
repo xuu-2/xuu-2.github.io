@@ -11,16 +11,20 @@
   <link rel="stylesheet" href="sea.css?v=3">
   <link rel="stylesheet" href="keepsakes.css">
   <link rel="stylesheet" href="crab.css">
-  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="journal.css?v=4">
+  <link rel="stylesheet" href="passage.css">
   <script src="ocean.js" defer></script>
   <script src="shells.js?v=3" defer></script>
-  <script src="sand.js?v=3" defer></script>
+  <script src="sand.js?v=4" defer></script>
   <script src="crab.js?v=3" defer></script>
-  <script src="beach.js?v=3" defer></script>
-  <script src="journal.js" defer></script>
+  <script src="beach.js?v=4" defer></script>
+  <script src="journal.js?v=4" defer></script>
+  <script src="passage.js" defer></script>
 </head>
 <body>
   <main>
+  <div class="viewfinder">
+  <div class="print-edge" aria-hidden="true"></div>
   <section id="beach" data-phase="day" aria-label="Mengqi 的海滩">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
@@ -109,12 +113,15 @@
       </article>
     </dialog>
   </section>
+  </div>
   <section id="journal" aria-label="海边手账" tabindex="-1">
+    <div class="desk-frame">
+    <div class="desk-camera">
     <div class="desk">
       <picture>
         <source media="(max-aspect-ratio: 11/10)" srcset="assets/journal/desk-tall.webp">
         <source media="(min-aspect-ratio: 8/5)" srcset="assets/journal/desk-wide.webp">
-        <img class="desktop-photo" loading="lazy" src="assets/journal/desk.webp" alt="蓝色亚麻桌布上摊开一本旧手账，旁边放着蕾丝、信笺和钢笔。左页贴着一张帆船拍立得。">
+        <img class="desktop-photo" src="assets/journal/desk.webp" alt="蓝色亚麻桌布上摊开一本旧手账，旁边放着蕾丝、信笺和钢笔。左页贴着一张帆船拍立得。">
       </picture>
       <div class="spread">
         <div class="ink">
@@ -151,6 +158,8 @@
         </button>
       </div>
       <span id="sticker-message" class="sr-only" role="status"></span>
+    </div>
+    </div>
     </div>
   </section>
   </main>

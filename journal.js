@@ -93,17 +93,24 @@
   function lift(s,e) {
     if (drag || e.button!==0 || !e.isPrimary) return;
     const {left,top,width,height}=layer.getBoundingClientRect();
-    drag={s,id:e.pointerId,x:s.x,y:s.y,dx:e.clientX-left,dy:e.clientY-top,width,height,moved:false};
+    drag={s,id:e.pointerId,x:s.x,y:s.y,dx:e.clientX-left,dy:e.clientY-top,width,height,
+      start:e.timeStamp,moved:false};
     s.button.setPointerCapture(e.pointerId);
     s.button.classList.add('held');
     document.body.classList.add('lifting');
-    front(s);
   }
   function move(e) {
     if (!drag || e.pointerId!==drag.id) return;
     const {left,top}=layer.getBoundingClientRect();
     const dx=e.clientX-left-drag.dx, dy=e.clientY-top-drag.dy;
     if (!drag.moved && Math.hypot(dx,dy)<4) return;
+    // A vertical flick back to the sea shouldn't move a sticker.
+    if (!drag.moved && e.pointerType==='touch' && e.timeStamp-drag.start<150 &&
+        dy>1.55*Math.abs(dx)) {
+      drop(true);
+      return;
+    }
+    if (!drag.moved) front(drag.s);
     drag.moved=true;
     place(drag.s,drag.x+100*dx/drag.width,drag.y+100*dy/drag.height);
   }
@@ -118,6 +125,9 @@
     } else if (!moved) turn(s);
     else save();
   }
+  layer.addEventListener('touchmove',e=>{
+    if (drag && e.touches.length===1 && e.cancelable) e.preventDefault();
+  },{passive:false});
   load();
   for (const s of papers) {
     render(s);

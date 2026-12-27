@@ -29,7 +29,8 @@
   }
 
   let away = false;
-  const stopped = () => away || document.hidden || dialog.open || letter.open || paused;
+  const stopped = () => away || beach.classList.contains('in-album') ||
+    document.hidden || dialog.open || letter.open || paused;
   function frame(now) {
     if (stopped()) return;
     if (last) time += Math.min(.1,(now-last)/1000);
@@ -63,6 +64,7 @@
     crab.resize();
   });
   document.addEventListener('visibilitychange', () => { update(); syncAudio(); });
+  beach.addEventListener('albumchange',update);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       const next = entry.intersectionRatio < .001;

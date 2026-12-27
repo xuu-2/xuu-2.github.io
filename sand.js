@@ -5,7 +5,7 @@ window.makeSand = function makeSand(beach, ocean, onWater) {
   const canvas = beach.querySelector('#writing');
   const ctx = canvas.getContext('2d');
   const {min,max,round} = Math;
-  let width, height, nib, pointer, tip, lastPoint;
+  let width, height, nib, pointer, tip, lastPoint, pending;
   let bounds, lastWash = -1, idle = 0;
   function resize() {
     const w = beach.clientWidth, h = beach.clientHeight;
@@ -78,10 +78,11 @@ window.makeSand = function makeSand(beach, ocean, onWater) {
     beach.setPointerCapture(e.pointerId);
     pointer=e.pointerId;
     tip=null;
-    stroke(point);
+    pending=e.pointerType==='touch' ? {point,start:e.timeStamp} : null;
+    if (!pending) stroke(point);
   });
-  // Only a stroke started on exposed sand claims a one-finger gesture.
-  // The water, title and controls can scroll to the journal normally.
+  // Delay the first touch mark until we can distinguish a stroke from a
+  // quick upward flick. A held finger can still draw in any direction.
   beach.addEventListener('touchmove',e=>{
     if (pointer!=null && e.touches.length===1 && e.cancelable) e.preventDefault();
   },{passive:false});
@@ -89,6 +90,19 @@ window.makeSand = function makeSand(beach, ocean, onWater) {
     if (e.pointerId===pointer) {
       const points=e.getCoalescedEvents?.();
       const rect=beach.getBoundingClientRect();
+      if (pending) {
+        const p=position(e,rect);
+        const dx=p.x-pending.point.x, dy=p.y-pending.point.y;
+        if (Math.hypot(dx,dy)<5) return;
+        if (e.timeStamp-pending.start<140 && -dy>2.1*Math.abs(dx)) {
+          pending=null;
+          pointer=null;
+          beach.releasePointerCapture(e.pointerId);
+          return;
+        }
+        stroke(pending.point);
+        pending=null;
+      }
       for (const pt of points?.length ? points : [e]) stroke(position(pt,rect));
     } else if (e.pointerType==='mouse' && !e.buttons) {
       const {x,y}=position(e,beach.getBoundingClientRect());
@@ -97,6 +111,8 @@ window.makeSand = function makeSand(beach, ocean, onWater) {
   });
   function end(e) {
     if (pointer!==e.pointerId) return;
+    if (pending && e.type==='pointerup') stroke(pending.point);
+    pending=null;
     if (tip) groove(lastPoint);
     pointer=null;
   }
